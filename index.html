@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎄 Merry Christmas 2026</title>
+    <style>
+        /* --- 1. 基础环境 (雪地氛围) --- */
+        * { box-sizing: border-box; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+        
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden; 
+            touch-action: none;
+            overscroll-behavior: none;
+        }
+        body {
+            margin: 0; padding: 0;
+            font-family: "Varela Round", "Microsoft YaHei", sans-serif;
+            /* 圣诞背景：淡雪色 */
+            background-color: #f0f9ff; 
+            background-image: radial-gradient(circle at 50% 30%, #ffffff 0%, #e3f2fd 70%);
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            display: flex; flex-direction: column; align-items: center; 
+            justify-content: flex-start; padding-top: 50px;
+            color: #2c3e50; -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- 2. 静态装饰 (圣诞元素) --- */
+        .deco-item {
+            position: absolute; 
+            z-index: 20; 
+            display: flex; flex-direction: column; align-items: center;
+            cursor: pointer; pointer-events: auto;
+            width: 60px; height: 60px;
+            justify-content: center; 
+        }
+        .deco-icon {
+            font-size: 32px;
+            filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.15));
+            animation: floatBreathe 4s ease-in-out infinite;
+            transition: transform 0.2s;
+            line-height: 1;
+        }
+        .deco-item:active .deco-icon { transform: scale(1.3); }
+
+        @keyframes floatBreathe {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.1); }
+        }
+
+        /* 位置定义 */
+        .pos-1 { top: 60px; left: 15px; }    /* 左上 */
+        .pos-2 { top: 40%; left: 5px; }      /* 左中 */
+        .pos-3 { bottom: 15%; left: 20px; }  /* 左下 */
+        .pos-4 { top: 70px; right: 15px; }   /* 右上 */
+        .pos-5 { top: 45%; right: 5px; }     /* 右中 */
+        .pos-6 { bottom: 15%; right: 20px; } /* 右下 */
+
+        .pos-1 .deco-icon { font-size: 38px; } /* 圣诞老人 */
+        .pos-2 .deco-icon { font-size: 34px; animation-delay: 1s; } /* 树 */
+        .pos-3 .deco-icon { font-size: 40px; animation-delay: 2s; } /* 雪人 */
+        .pos-4 .deco-icon { font-size: 30px; animation-delay: 0.5s; } /* 铃铛 */
+        .pos-5 .deco-icon { font-size: 32px; animation-delay: 1.5s; } /* 礼物 */
+        .pos-6 .deco-icon { font-size: 35px; animation-delay: 2.5s; } /* 袜子 */
+
+        /* --- 气泡样式 (红绿配色) --- */
+        .bubble {
+            position: absolute;
+            background: #fff; 
+            border: 2px solid #c62828; /* 圣诞红边框 */
+            color: #c62828; font-size: 12px; font-weight: bold;
+            padding: 5px 8px; border-radius: 8px;
+            white-space: nowrap; pointer-events: none;
+            opacity: 0; 
+            box-shadow: 0 4px 8px rgba(198, 40, 40, 0.2);
+            width: max-content;
+            transform-origin: center;
+            transition: opacity 0.3s; 
+            z-index: 25;
+        }
+
+        .bubble.show { 
+            opacity: 1; 
+            animation: elasticPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes elasticPop {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 气泡小尾巴 */
+        .bubble::after, .bubble::before {
+            content: ''; position: absolute; width: 0; height: 0; border-style: solid;
+        }
+        .bubble::after { z-index: 1; }
+        .bubble::before { z-index: 0; }
+
+        /* --- 气泡方位 --- */
+        .b-top-right { bottom: 80%; left: 80%; margin-bottom: 5px; margin-left: 5px; }
+        .b-top-right::after { bottom: -6px; left: 10px; border-width: 6px 6px 0 0; border-color: #fff transparent transparent transparent; }
+        .b-top-right::before { bottom: -9px; left: 8px; border-width: 8px 8px 0 0; border-color: #c62828 transparent transparent transparent; }
+
+        .b-top-left { bottom: 80%; right: 80%; margin-bottom: 5px; margin-right: 5px; }
+        .b-top-left::after { bottom: -6px; right: 10px; border-width: 6px 0 0 6px; border-color: #fff transparent transparent transparent; }
+        .b-top-left::before { bottom: -9px; right: 8px; border-width: 8px 0 0 8px; border-color: #c62828 transparent transparent transparent; }
+
+        .b-bottom-constrained { top: 100%; margin-top: 5px; white-space: normal; max-width: 90px; text-align: center; }
+        .b-left-c { left: 0; }
+        .b-left-c::after { top: -6px; left: 15px; border-width: 0 6px 6px; border-color: transparent transparent #fff; }
+        .b-left-c::before { top: -9px; left: 13px; border-width: 0 8px 8px; border-color: transparent transparent #c62828; }
+        .b-right-c { right: 0; }
+        .b-right-c::after { top: -6px; right: 15px; border-width: 0 6px 6px; border-color: transparent transparent #fff; }
+        .b-right-c::before { top: -9px; right: 13px; border-width: 0 8px 8px; border-color: transparent transparent #c62828; }
+
+        /* --- 3. 分层掉落系统 --- */
+        .falling-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden;
+        }
+        #layer-bg { z-index: 50; }
+        #layer-fg { z-index: 2000; }
+        
+        .falling-obj {
+            position: absolute;
+            pointer-events: auto; cursor: grab;
+            will-change: transform;
+            padding: 10px; margin: -10px; 
+        }
+        .falling-obj:active { cursor: grabbing; }
+        
+        /* 圣诞卡片样式 (替代红包) */
+        .xmas-card-style {
+            width: 22px; height: 39px; /* 9:16 */
+            background: linear-gradient(135deg, #1b5e20, #2e7d32); /* 圣诞绿 */
+            border-radius: 3px;
+            border: 2px solid #ffd700; /* 金边 */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            display: flex; justify-content: center; align-items: center;
+            color: #fff; font-size: 16px; font-weight: bold;
+        }
+        .xmas-card-style::after { content: "🎄"; font-size: 14px; }
+
+        .particle { position: absolute; pointer-events: none; will-change: transform; }
+
+        /* --- 6. 标题 (圣诞风) --- */
+        header {
+            text-align: center; z-index: 10; cursor: pointer;
+            opacity: 0; transition: opacity 1s; margin-bottom: 5px; position: relative;
+        }
+        .title-box {
+            /* 圣诞红背景 */
+            background: #d32f2f; color: #fff; padding: 8px 25px;
+            border-radius: 50px; font-size: 20px; font-weight: 800;
+            box-shadow: 0 5px 0 #b71c1c; display: inline-block;
+            animation: pulse 2s infinite; border: 2px solid #fff;
+        }
+        .title-box:active { transform: scale(0.95); box-shadow: 0 2px 0 #b71c1c; }
+        .subtitle {
+            margin-top: 15px; font-size: 13px; color: #5d4037;
+            background: rgba(255,255,255,0.6); border: 1px solid #fff;
+            padding: 4px 12px; border-radius: 12px; font-weight: bold;
+        }
+
+        /* --- 7. 九宫格 --- */
+        .grid-container {
+            display: grid; grid-template-columns: repeat(3, 1fr); 
+            gap: 12px; padding: 25px; width: 100%; max-width: 360px; margin-top: 10px;
+            z-index: 10; opacity: 0; transition: opacity 1s;
+        }
+
+        /* --- 8. 卡片系统 (驯鹿风) --- */
+        .card-scene { aspect-ratio: 1 / 1.15; perspective: 800px; cursor: pointer; }
+        .card {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            border-radius: 18px; transform-origin: center center;
+        }
+        .card.breathing { animation: breathe 3s infinite ease-in-out; }
+        
+        .card-scene:nth-child(3n+1) .card.breathing { animation-delay: 0s; }
+        .card-scene:nth-child(3n+2) .card.breathing { animation-delay: 1s; }
+        .card-scene:nth-child(3n+3) .card.breathing { animation-delay: 2s; }
+        
+        .card.is-flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 18px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 3px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: #fff; left: 0; top: 0; box-sizing: border-box;
+        }
+        /* 正面：驯鹿棕色 */
+        .card-front { background: #8d6e63; border: 3px solid #f0f4f8; }
+        
+        /* 驯鹿角 (代替原来的耳朵) */
+        .card-front::before, .card-front::after {
+            content: ""; position: absolute; top: -15px; width: 8px; height: 26px;
+            background: #5d4037; border-radius: 10px; border: 2px solid #fff; z-index: -1;
+            transform-origin: bottom center;
+        }
+        .card-front::before { left: 15px; transform: rotate(-25deg); animation: earTwitchLeft 5s infinite; }
+        .card-front::after { right: 15px; transform: rotate(25deg); animation: earTwitchRight 5s infinite; }
+        
+        @keyframes earTwitchLeft {
+            0%, 90% { transform: rotate(-25deg); }
+            92% { transform: rotate(-35deg); }
+            94% { transform: rotate(-25deg); }
+            96% { transform: rotate(-32deg); }
+            100% { transform: rotate(-25deg); }
+        }
+        @keyframes earTwitchRight {
+            0%, 91% { transform: rotate(25deg); }
+            93% { transform: rotate(35deg); }
+            95% { transform: rotate(25deg); }
+            97% { transform: rotate(32deg); }
+            100% { transform: rotate(25deg); }
+        }
+
+        /* 驯鹿脸部 */
+        .face { position: relative; width: 60px; height: 40px; margin-bottom: 5px; }
+        .eye { position: absolute; top: 13px; width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: blink 4s infinite; }
+        .eye::after { content:''; position:absolute; top:2px; left:2px; width:3px; height:3px; background:#000; border-radius:50%; } /* 眼珠 */
+        .eye.left { left: 8px; } .eye.right { right: 8px; }
+        
+        /* 笑眼 */
+        .eye.happy { background: transparent; width: 8px; height: 8px; border: 2px solid #fff; border-color: #fff transparent transparent transparent; border-radius: 50%; animation: none; top: 15px; }
+        .eye.happy::after { display: none; }
+        
+        .eye.arch { background: transparent; width: 8px; height: 4px; border: 2px solid #fff; border-color: #fff transparent transparent transparent; border-radius: 50% 50% 0 0; animation: none; top: 15px; }
+        .eye.arch::after { display: none; }
+
+        /* 红鼻子 */
+        .mouth {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            width: 14px; height: 14px;
+            background: #d32f2f; /* 红鼻头 */
+            border-radius: 50%;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        /* 鼻子光泽 */
+        .mouth::after { content:''; position:absolute; top:3px; left:3px; width:4px; height:4px; background:rgba(255,255,255,0.6); border-radius:50%; }
+        
+        /* 腮红 */
+        .blush { position: absolute; top: 22px; width: 10px; height: 5px; background: #ffab91; opacity: 0.6; border-radius: 50%; }
+        .blush.left { left: 2px; } .blush.right { right: 2px; }
+        
+        .prompt-badge { background: #fff; color: #5d4037; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.1); }
+
+        .card-back { background: #fff; transform: rotateY(180deg); border: 2px solid #2e7d32; } /* 绿色边框 */
+        .prize-val { font-size: 24px; font-weight: 900; color: #d32f2f; margin-bottom: 4px; }
+        .prize-tag { font-size: 10px; color: #2e7d32; font-weight: bold; }
+
+        /* --- 9. 弹窗 (圣诞风) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.8); display: none;
+            justify-content: center; align-items: center; z-index: 1500;
+            backdrop-filter: blur(5px);
+        }
+        .modal {
+            background: #fff; width: 75%; padding: 30px 20px;
+            border-radius: 30px; text-align: center;
+            box-shadow: 0 10px 30px rgba(198, 40, 40, 0.2);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid #d32f2f; /* 红框 */
+            position: relative;
+        }
+        /* 弹窗顶部的冬青装饰 */
+        .modal::before {
+            content: '🌿'; position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            font-size: 30px; background: #fff; padding: 0 10px; border-radius: 20px;
+        }
+
+        .modal-icon { font-size: 48px; margin-bottom: 10px; display: inline-block; }
+        .modal-title { color: #2e7d32; font-size: 16px; margin-bottom: 5px; font-weight: bold; }
+        .modal-val { color: #d32f2f; font-size: 38px; font-weight: 900; margin: 5px 0 15px; }
+        .modal-desc { color: #5d4037; font-size: 13px; line-height: 1.5; margin-bottom: 25px; }
+        .close-btn {
+            background: linear-gradient(to right, #d32f2f, #b71c1c);
+            color: #fff; border: none; padding: 10px 40px;
+            border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 5px 10px rgba(211, 47, 47, 0.3);
+        }
+
+        /* --- 开门封面 (圣诞夜) --- */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #d32f2f; /* 全红背景 */
+            background-image: radial-gradient(circle, #e53935 10%, #b71c1c 90%);
+            z-index: 5000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s;
+        }
+        .welcome-btn {
+            background: #fff; color: #d32f2f; padding: 15px 50px;
+            border-radius: 50px; font-size: 20px; font-weight: bold; border: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2); animation: pulse 1.5s infinite;
+        }
+        
+        /* 音乐图标 */
+        .music-tip {
+            position: fixed; top: 15px; right: 15px; color: #d32f2f;
+            font-size: 24px; z-index: 200;
+            animation: rotateMusic 4s linear infinite;
+            cursor: pointer; transition: opacity 0.3s;
+        }
+        .music-tip.paused { animation-play-state: paused; opacity: 0.4; }
+
+        @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+        @keyframes popIn { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+        @keyframes rotateMusic { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+    </style>
+</head>
+<body>
+
+    <!-- 圣诞音乐 (Jingle Bells) -->
+    <audio id="bgm" src="https://music.163.com/song/media/outer/url?id=1496089240.mp3" loop preload="auto"></audio>
+    <div class="music-tip" onclick="toggleMusic(event)">🎵</div>
+
+    <!-- 分层容器 -->
+    <div id="layer-bg" class="falling-container"></div>
+    <div id="layer-fg" class="falling-container"></div>
+
+    <!-- 静态装饰 (Pos 1-6) -->
+    <div class="deco-item pos-1" onclick="triggerBubble(this)">
+        <div class="deco-icon">🎅</div>
+        <div class="bubble b-top-right">Ho Ho Ho!</div>
+    </div>
+    <div class="deco-item pos-2" onclick="triggerBubble(this)">
+        <div class="deco-icon">🎄</div>
+        <div class="bubble b-bottom-constrained b-left-c">节日快乐!</div>
+    </div>
+    <div class="deco-item pos-3" onclick="triggerBubble(this)">
+        <div class="deco-icon">☃️</div>
+        <div class="bubble b-top-right">下雪啦!</div>
+    </div>
+    <div class="deco-item pos-4" onclick="triggerBubble(this)">
+        <div class="deco-icon">🔔</div>
+        <div class="bubble b-top-left">叮叮当!</div>
+    </div>
+    <div class="deco-item pos-5" onclick="triggerBubble(this)">
+        <div class="deco-icon">🎁</div>
+        <div class="bubble b-bottom-constrained b-right-c">拆礼物咯!</div>
+    </div>
+    <div class="deco-item pos-6" onclick="triggerBubble(this)">
+        <div class="deco-icon">🧦</div>
+        <div class="bubble b-top-left">装满好运!</div>
+    </div>
+    
+    <!-- (爱心彩蛋已移除) -->
+
+    <!-- 开门封面 -->
+    <div id="welcome-screen" onclick="startGame()">
+        <div style="font-size: 70px; margin-bottom: 20px;">🎄</div>
+        <button class="welcome-btn">Merry Christmas</button>
+        <p style="margin-top:20px; color:#fff; opacity:0.8; font-size:12px;">点击任意处进入</p>
+    </div>
+
+    <header onclick="adminCheck()">
+        <div class="title-box">❄️ Merry Christmas ❄️</div>
+        <br>
+        <div class="subtitle">剩余机会 <span id="chance" style="color:#d32f2f;font-weight:bold;">3</span> 次</div>
+    </header>
+
+    <div class="grid-container" id="grid"></div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-icon" id="m-icon">🎁</div>
+            <div class="modal-title" id="m-title"></div>
+            <div class="modal-val" id="m-val"></div>
+            <div class="modal-desc" id="m-desc"></div>
+            <button class="close-btn" onclick="closeModal()">开心收下</button>
+        </div>
+    </div>
+
+    <script>
+        // 奖品配置 (圣诞版)
+        const rawPrizes = [
+            { t:'m', v:'66', i:'🎅', d:'圣诞老人送大礼！<br>愿你钱包鼓鼓！' },
+            { t:'m', v:'20', i:'🥤', d:'冬日暖心奶茶钱<br>快乐起飞！' },
+            { t:'m', v:'10', i:'🍬', d:'买个糖吃<br>甜甜蜜蜜！' },
+            { t:'g', v:'一杯<br>奶茶', i:'🧋', d:'暖暖的奶茶一杯<br>捧在手心！' },
+            { t:'g', v:'一顿<br>晚餐', i:'🍽️', d:'大吉大利<br>今晚吃大餐！' },
+            { t:'w', v:'平安<br>喜乐', i:'🍎', d:'平平安安<br>就是最大的福气！' },
+            { t:'w', v:'万事<br>胜意', i:'🌟', d:'愿你星途璀璨<br>事事顺心！' },
+            { t:'w', v:'未来<br>可期', i:'🎁', d:'明年会更好<br>好运在路上！' },
+            { t:'x', v:'谢谢<br>参与', i:'☃️', d:'雪人给你比个心<br>下次一定中！' }
+        ];
+
+        const promptWords = ['礼物', '圣诞', '好运', '必中', '开心', '点我'];
+        const STORAGE_KEY = 'xmas_2026_data_v1'; 
+        const bubbleTexts = ["Merry Christmas!", "Ho Ho Ho!", "节日快乐!", "礼物拿来!", "平安喜乐!", "大吉大利!"];
+
+        let gameState = { chances: 3, deck: [] };
+        let canClick = true;
+
+        // 音乐控制
+        function toggleMusic(e) {
+            e.stopPropagation();
+            const bgm = document.getElementById('bgm');
+            const tip = document.querySelector('.music-tip');
+            if (bgm.paused) { bgm.play(); tip.classList.remove('paused'); } 
+            else { bgm.pause(); tip.classList.add('paused'); }
+        }
+
+        // 气泡互动
+        function triggerBubble(el) {
+            const bubble = el.querySelector('.bubble');
+            bubble.innerText = bubbleTexts[Math.floor(Math.random() * bubbleTexts.length)];
+            bubble.classList.remove('show');
+            void bubble.offsetWidth; 
+            bubble.classList.add('show');
+            setTimeout(() => { bubble.classList.remove('show'); }, 3000);
+        }
+
+        // 自动气泡
+        setInterval(() => {
+            const items = document.querySelectorAll('.deco-item');
+            const target = items[Math.floor(Math.random() * items.length)];
+            triggerBubble(target);
+        }, 4000);
+
+        // --- 物理引擎 ---
+        const particles = [];
+        const bgLayer = document.getElementById('layer-bg');
+        const fgLayer = document.getElementById('layer-fg');
+
+        function spawnFallingItem() {
+            // 圣诞掉落物：雪花、袜子、手套、卡片
+            const items = ['❄️', '🧦', '🧣', 'card'];
+            const char = items[Math.floor(Math.random() * items.length)];
+            const el = document.createElement('div');
+            el.className = 'falling-obj';
+            
+            if (char === 'card') {
+                el.classList.add('xmas-card-style');
+            } else {
+                el.innerText = char;
+                el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                el.style.opacity = 0.8;
+            }
+            
+            const startX = Math.random() * (window.innerWidth - 50);
+            
+            const p = {
+                el: el,
+                x: startX,
+                y: -60,
+                vx: 0, 
+                vy: Math.random() * 0.6 + 0.6, 
+                rot: 0,
+                rotSpeed: (Math.random() - 0.5) * 1.5,
+                type: 'obj',
+                drag: false,
+                zIndex: 50 
+            };
+            el.style.zIndex = p.zIndex;
+            
+            bindDrag(p);
+            bgLayer.appendChild(el);
+            particles.push(p);
+        }
+
+        function bindDrag(p) {
+            let startX, startY;
+            p.el.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                p.drag = true;
+                const t = e.touches[0];
+                startX = t.clientX - p.x;
+                startY = t.clientY - p.y;
+                p.el.style.zIndex = 3000; 
+            });
+            p.el.addEventListener('touchmove', (e) => {
+                if(!p.drag) return;
+                const t = e.touches[0];
+                p.x = t.clientX - startX;
+                p.y = t.clientY - startY;
+            });
+            p.el.addEventListener('touchend', () => { 
+                p.drag = false; 
+                p.el.style.zIndex = p.zIndex; 
+            });
+        }
+
+        // 圣诞彩带雨 (红绿金白)
+        function fireRain(emoji = null, count = 50) {
+            const colors = ['#d32f2f', '#388e3c', '#ffd700', '#ffffff'];
+            
+            for(let i=0; i<count; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'particle';
+                    
+                    const p = {
+                        el: el,
+                        x: Math.random() * window.innerWidth,
+                        y: -30,
+                        type: emoji ? 'heart' : 'ribbon',
+                        rotX: Math.random() * 360,
+                        rotY: Math.random() * 360,
+                        rotZ: Math.random() * 360,
+                        zIndex: 2000
+                    };
+                    el.style.zIndex = p.zIndex;
+
+                    if (emoji) {
+                        el.innerText = emoji;
+                        el.style.fontSize = (Math.random() * 10 + 20) + 'px';
+                        p.vy = Math.random() * 1.2 + 1.5; 
+                        p.vx = 0; 
+                        p.swaySpeed = Math.random() * 0.05 + 0.02;
+                        p.swayOffset = Math.random() * 100; 
+                    } else {
+                        el.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+                        el.style.width = (Math.random() * 6 + 5) + 'px';
+                        el.style.height = (Math.random() * 10 + 8) + 'px';
+                        p.vy = Math.random() * 2 + 1.5; 
+                        p.vx = (Math.random() - 0.5) * 1; 
+                        p.rotSpeedX = (Math.random() - 0.5) * 10;
+                        p.rotSpeedY = (Math.random() - 0.5) * 10;
+                    }
+
+                    fgLayer.appendChild(el);
+                    particles.push(p);
+
+                }, i * (emoji ? 50 : 20)); 
+            }
+        }
+
+        function gameLoop() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.drag) {
+                    p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`;
+                    continue;
+                }
+                if (p.type === 'obj') {
+                    p.y += p.vy;
+                    p.rot += p.rotSpeed;
+                    p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`;
+                } 
+                else if (p.type === 'heart') {
+                    p.y += p.vy;
+                    const sway = Math.sin(p.y * 0.01 + p.swayOffset) * 1.5; 
+                    p.x += sway;
+                    p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+                } 
+                else {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.rotX += p.rotSpeedX;
+                    p.rotY += p.rotSpeedY;
+                    p.el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotateX(${p.rotX}deg) rotateY(${p.rotY}deg)`;
+                }
+                if (p.y > window.innerHeight + 50) {
+                    p.el.remove();
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(gameLoop);
+        }
+
+        setInterval(spawnFallingItem, 4000); 
+        requestAnimationFrame(gameLoop);
+
+        // --- 业务逻辑 ---
+
+        function startGame() {
+            const screen = document.getElementById('welcome-screen');
+            const bgm = document.getElementById('bgm');
+            bgm.play().then(() => {
+                document.querySelector('.music-tip').classList.remove('paused');
+            }).catch(e => console.log(e));
+            
+            screen.style.opacity = '0';
+            setTimeout(() => {
+                screen.style.display = 'none';
+                document.querySelector('header').style.opacity = '1';
+                document.querySelector('.grid-container').style.opacity = '1';
+            }, 500);
+        }
+
+        function init() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                gameState = JSON.parse(savedData);
+            } else {
+                createNewGame();
+            }
+            render();
+            updateUI();
+        }
+
+        function createNewGame() {
+            gameState.chances = 3;
+            gameState.deck = [];
+            let tempPrizes = [...rawPrizes];
+            // 洗牌
+            for (let i = tempPrizes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tempPrizes[i], tempPrizes[j]] = [tempPrizes[j], tempPrizes[i]];
+            }
+
+            for(let i=0; i<9; i++) {
+                const rEye = Math.random();
+                let eye = 'eye';
+                if(rEye > 0.66) eye = 'eye happy';
+                else if(rEye > 0.33) eye = 'eye arch';
+
+                gameState.deck.push({
+                    prize: tempPrizes[i],
+                    isFlipped: false,
+                    word: promptWords[i % promptWords.length],
+                    face: { eye: eye, mouth: 'mouth' } // 驯鹿只有红鼻子
+                });
+            }
+            saveState();
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+        }
+
+        function updateUI() {
+            document.getElementById('chance').innerText = gameState.chances;
+        }
+
+        function render() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            gameState.deck.forEach((item, index) => {
+                const scene = document.createElement('div');
+                scene.className = 'card-scene';
+                const flippedClass = item.isFlipped ? 'is-flipped' : 'breathing';
+                
+                scene.innerHTML = `
+                    <div class="card ${flippedClass}" onclick="handleClick(${index}, this)">
+                        <div class="card-face card-front">
+                            <div class="face">
+                                <div class="${item.face.eye} left"></div>
+                                <div class="${item.face.eye} right"></div>
+                                <div class="blush left"></div>
+                                <div class="blush right"></div>
+                                <div class="mouth"></div>
+                            </div>
+                            <div class="prompt-badge">${item.word}</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="prize-val" style="${item.prize.t==='x'?'color:#ccc;font-size:22px':''}">${item.prize.t==='m'?'¥':''}${item.prize.v}</div>
+                            <div class="prize-tag">${item.prize.t==='x'?'再接再厉':'恭喜恭喜'}</div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(scene);
+            });
+        }
+
+        function handleClick(index, card) {
+            const item = gameState.deck[index];
+            if (item.isFlipped) {
+                showResult(item.prize);
+                return;
+            }
+            if (!canClick || gameState.chances <= 0) {
+                if(gameState.chances <= 0) {
+                    alert("机会用完啦~ 找管理员要个圣诞礼物吧？");
+                }
+                return;
+            }
+            canClick = false;
+            gameState.chances--;
+            item.isFlipped = true;
+            saveState();
+            updateUI();
+            card.classList.remove('breathing');
+            void card.offsetWidth;
+            card.classList.add('is-flipped');
+            setTimeout(() => {
+                showResult(item.prize);
+                canClick = true;
+            }, 700);
+        }
+
+        let adminCount = 0;
+        let adminTimer = null;
+        function adminCheck() {
+            adminCount++;
+            clearTimeout(adminTimer);
+            adminTimer = setTimeout(() => { adminCount = 0; }, 800);
+            if (adminCount >= 5) {
+                createNewGame(); 
+                render();
+                updateUI();
+                alert("🎅 管理员特权：重置成功，Merry Christmas！");
+                adminCount = 0;
+            }
+        }
+
+        function showResult(item) {
+            const m = document.getElementById('modal');
+            const mt = document.getElementById('m-title');
+            const mv = document.getElementById('m-val');
+            const md = document.getElementById('m-desc');
+            const mi = document.getElementById('m-icon');
+            mi.innerText = item.i;
+            mv.innerHTML = (item.t==='m'?'¥':'') + item.v;
+            md.innerHTML = item.d;
+            
+            if (item.t === 'x') {
+                mt.innerText = "遗憾错过";
+                mv.style.color = "#ccc";
+                mv.style.fontSize = "28px";
+            } else {
+                mt.innerText = "🎄 恭喜获得";
+                mv.style.color = "#d32f2f";
+                mv.style.fontSize = "40px";
+                fireRain(); // 圣诞彩带雨
+            }
+            m.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        let musicStarted = false;
+        document.addEventListener('click', () => {
+            if (!musicStarted) {
+                const bgm = document.getElementById('bgm');
+                bgm.play().then(() => {
+                    musicStarted = true;
+                    document.querySelector('.music-tip').classList.remove('paused');
+                }).catch(e => {});
+            }
+        });
+        document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+        document.addEventListener('dblclick', function(e) { e.preventDefault(); });
+        init();
+    </script>
+</body>
+</html>
